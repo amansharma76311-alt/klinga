@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinga — HD & 4K Wallpapers</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1b2130;
+      --text: #f3f6fc;
+      --muted: #98a2b3;
+      --accent: #6c5ce7;
+      --accent-hover: #5847d6;
+      --gold: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #12b76a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 13, 18, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #6c5ce7);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #111;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #252c40;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cat-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .cat-btn.gods-tab.active {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #f59e0b;
+      color: #111;
+    }
+
+    .ad-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(108, 92, 231, 0.14));
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 13, 18, 0.72);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .fav-btn.saved {
+      color: #ff4d6d;
+      border-color: rgba(255, 77, 109, 0.6);
+    }
+
+    .card-body {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag.gods {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .modal h2 {
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">K</div>
+        <span>Klinga</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Gods, Shiva, Krishna, 3D, dark..." />
+      </div>
+      <button class="btn btn-primary" id="openAddBtn">+ Add Wallpaper</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="categories" id="categoryBar"></div>
+
+    <div class="ad-banner">
+      <span><strong>Klinga Ad Slot:</strong> Yahan Google AdSense / AdMob banner code lagaya ja sakta hai.</span>
+      <span id="countLabel">0 wallpapers</span>
+    </div>
+
+    <div class="grid" id="wallpaperGrid"></div>
+  </main>
+
+  <!-- Add Wallpaper Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h2>Add New Wallpaper to Klinga</h2>
+      <form id="addForm">
+        <div class="field">
+          <label for="wpTitle">Wallpaper Title</label>
+          <input type="text" id="wpTitle" required placeholder="e.g., Mahadev 4K, Bal Krishna..." />
+        </div>
+        <div class="field">
+          <label for="wpCategory">Category</label>
+          <select id="wpCategory">
+            <option value="Gods & Devotional">Gods & Devotional</option>
+            <option value="3D & Anime">3D & Anime</option>
+            <option value="Minimal Dark">Minimal Dark</option>
+            <option value="Nature">Nature</option>
+            <option value="Abstract">Abstract</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wpUrl">Image URL</label>
+          <input type="url" id="wpUrl" placeholder="https://... (ya neeche se file chunein)" />
+        </div>
+        <div class="field">
+          <label for="wpFile">Ya Gallery/PC se Image Upload karein</label>
+          <input type="file" id="wpFile" accept="image/*" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="closeAddBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Wallpaper</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview Wallpaper Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal">
+      <h2 id="prevTitle">Preview</h2>
+      <img id="prevImg" class="preview-img" src="" alt="Wallpaper preview" />
+      <p id="prevMeta" style="font-size: 0.85rem; color: var(--muted);"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold" id="setWpBtn">Set Wallpaper</button>
+        <a id="downloadBtn" class="btn btn-primary" download="klinga-wallpaper.jpg" target="_blank" rel="noopener">Download</a>
+        <button type="button" class="btn btn-ghost" id="copyLinkBtn">Copy Link</button>
+        <button type="button" class="btn btn-ghost" id="closePrevBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    const CATEGORIES = ["All", "Gods & Devotional", "3D & Anime", "Minimal Dark", "Nature", "Abstract", "Favorites"];
+    const STORAGE_KEY = "klinga_wallpapers_v2";
+    const FAV_KEY = "klinga_favorites_v2";
+
+    const DEFAULT_WALLPAPERS = [
+      {
+        id: "g1",
+        title: "Sacred Temple Glow",
+        category: "Gods & Devotional",
+        url: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "g2",
+        title: "Golden Diya & Blessings",
+        category: "Gods & Devotional",
+        url: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "g3",
+        title: "Himalayan Shiva Peaks",
+        category: "Gods & Devotional",
+        url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "1",
+        title: "Mystic Mountain Mist",
+        category: "Nature",
+        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "2",
+        title: "Obsidian Waves",
+        category: "Minimal Dark",
+        url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "3",
+        title: "Neon Prism Flow",
+        category: "Abstract",
+        url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let wallpapers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_WALLPAPERS;
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let activeCategory = "All";
+    let currentPreview = null;
+
+    const grid = document.getElementById("wallpaperGrid");
+    const catBar = document.getElementById("categoryBar");
+    const searchInput = document.getElementById("searchInput");
+    const countLabel = document.getElementById("countLabel");
+    const addModal = document.getElementById("addModal");
+    const previewModal = document.getElementById("previewModal");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function saveWallpapers() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wallpapers));
+    }
+
+    function toggleFavorite(id, e) {
+      e.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter((fid) => fid !== id);
+        showToast("Removed from Favorites");
+      } else {
+        favorites.push(id);
+        showToast("Saved to Favorites!");
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      renderGrid();
+    }
+
+    function renderCategories() {
+      catBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        const isGods = cat === "Gods & Devotional";
+        btn.className = "cat-btn" + (isGods ? " gods-tab" : "") + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderGrid();
+        };
+        catBar.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = wallpapers.filter((item) => {
+        const matchCat =
+          activeCategory === "All" ||
+          (activeCategory === "Favorites" ? favorites.includes(item.id) : item.category === activeCategory);
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      countLabel.textContent = `${filtered.length} wallpaper${filtered.length === 1 ? "" : "s"}`;
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--muted);">Koi wallpaper nahi mila. Naya wallpaper add karein ya category badlein.</p>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const isFav = favorites.includes(item.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <button class="fav-btn ${isFav ? "saved" : ""}" title="Save Favorite">${isFav ? "♥" : "♡"}</button>
+          <img src="${item.url}" alt="${item.title}" loading="lazy" />
+          <div class="card-body">
+            <span class="card-title">${item.title}</span>
+            <span class="tag ${item.category === "Gods & Devotional" ? "gods" : ""}">${item.category}</span>
+          </div>
+        `;
+        card.querySelector(".fav-btn").onclick = (e) => toggleFavorite(item.id, e);
+        card.onclick = () => openPreview(item);
+        grid.appendChild(card);
+      });
+    }
+
+    function openPreview(item) {
+      currentPreview = item;
+      document.getElementById("prevTitle").textContent = item.title;
+      document.getElementById("prevImg").src = item.url;
+      document.getElementById("prevMeta").textContent = `Category: ${item.category}`;
+      const dl = document.getElementById("downloadBtn");
+      dl.href = item.url;
+      dl.download = `${item.title.toLowerCase().replace(/\s+/g, "-")}.jpg`;
+      previewModal.classList.add("open");
+    }
+
+    document.getElementById("setWpBtn").onclick = () => {
+      if (!currentPreview) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.setWallpaper === "function") {
+        window.AndroidBridge.setWallpaper(currentPreview.url);
+      } else {
+        showToast("Yeh button Klinga Android app mein wallpaper set karega");
+      }
+    };
+
+    document.getElementById("openAddBtn").onclick = () => addModal.classList.add("open");
+    document.getElementById("closeAddBtn").onclick = () => addModal.classList.remove("open");
+    document.getElementById("closePrevBtn").onclick = () => previewModal.classList.remove("open");
+
+    document.getElementById("addForm").onsubmit = (e) => {
+      e.preventDefault();
+      const title = document.getElementById("wpTitle").value.trim();
+      const category = document.getElementById("wpCategory").value;
+      const urlInput = document.getElementById("wpUrl").value.trim();
+      const fileInput = document.getElementById("wpFile").files[0];
+
+      if (!title) return;
+
+      const addEntry = (finalUrl) => {
+        wallpapers.unshift({
+          id: String(Date.now()),
+          title,
+          category,
+          url: finalUrl
+        });
+        saveWallpapers();
+        renderGrid();
+        e.target.reset();
+        addModal.classList.remove("open");
+        showToast("Wallpaper added to Klinga!");
+      };
+
+      if (fileInput) {
+        const reader = new FileReader();
+        reader.onload = () => addEntry(reader.result);
+        reader.readAsDataURL(fileInput);
+      } else if (urlInput) {
+        addEntry(urlInput);
+      } else {
+        showToast("Image URL ya file select karein");
+      }
+    };
+
+    document.getElementById("copyLinkBtn").onclick = async () => {
+      if (!currentPreview) return;
+      try {
+        await navigator.clipboard.writeText(currentPreview.url);
+        showToast("Image link copied!");
+      } catch {
+        showToast("Copy nahi ho saka");
+      }
+    };
+
+    searchInput.addEventListener("input", renderGrid);
+
+    [addModal, previewModal].forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    renderCategories();
+    renderGrid();
+  </script>
+</body>
+</html>
